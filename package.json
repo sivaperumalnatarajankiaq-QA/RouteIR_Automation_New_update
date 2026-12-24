@@ -1,0 +1,20 @@
+{
+  "name": "routeiq-driver-management-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workbook-driven RouteIQ Driver Management automation using Playwright and Cucumber",
+  "scripts": {
+    "test:all": "cucumber-js --tags 'not @requires-seed'",
+    "test:positive": "cucumber-js --tags '@positive and not @requires-seed'",
+    "test:negative": "cucumber-js --tags '@negative and not @requires-seed'",
+    "test:driver": "cucumber-js features/driver-management.feature --tags 'not @requires-seed'",
+    "test:add-driver": "cucumber-js features/driver-management.feature --tags @workbook",
+    "codegen": "playwright codegen https://dpi2n8geyjp6x.cloudfront.net/auth/login",
+    "test:seeded": "cucumber-js features/driver-management.feature --tags @requires-seed"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.50.0"
+  }
+}

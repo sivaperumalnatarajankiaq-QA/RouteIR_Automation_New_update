@@ -1,0 +1,9 @@
+node_modules/
+.env
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+test-results/*
+!test-results/.gitkeep
+playwright-report/

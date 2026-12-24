@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "TC-001",
+    "module": "Driver List",
+    "description": "Check that the Drivers page opens from the left menu",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-002",
+    "module": "Driver List",
+    "description": "Check the driver count shown below the page title",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-003",
+    "module": "Driver List",
+    "description": "Check the top action buttons",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-004",
+    "module": "Driver List",
+    "description": "Check the status tabs and their count badges",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-005",
+    "module": "Driver List",
+    "description": "Check the table column headings",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-006",
+    "module": "Driver List",
+    "description": "Check the details shown in a driver row",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-007",
+    "module": "Driver List",
+    "description": "Check rating and on-time % for a brand new driver [FR-ANL-03]",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-008",
+    "module": "Driver List",
+    "description": "Check spelling and spacing on the page and left menu",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-009",
+    "module": "Driver List",
+    "description": "Check the message when there are no records",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-010",
+    "module": "Driver List",
+    "description": "Check the page layout on different screen sizes and zoom levels [NFR-11]",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-011",
+    "module": "Driver List",
+    "description": "Check that licence class tags match the classes in the Add Driver form",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-012",
+    "module": "Add Driver - Form UI",
+    "description": "Check that the Add Driver popup opens",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-013",
+    "module": "Add Driver - Form UI",
+    "description": "Check the 3 step headings and sections",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-014",
+    "module": "Add Driver - Form UI",
+    "description": "Check the mandatory (*) mark on required fields [FR-DRV-01]",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-015",
+    "module": "Add Driver - Form UI",
+    "description": "Check placeholder text and field box style",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-016",
+    "module": "Add Driver - Form UI",
+    "description": "Check spelling in the popup",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-017",
+    "module": "Add Driver - Form UI",
+    "description": "Check the default country code on both mobile fields",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-018",
+    "module": "Add Driver - Form UI",
+    "description": "Check the default shift and that only one shift can be selected",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-019",
+    "module": "Add Driver - Form UI",
+    "description": "Check date format on Date of Birth and Licence Expiry",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-020",
+    "module": "Add Driver - Form UI",
+    "description": "Check the Aadhaar field before typing anything",
+    "classification": "ui_or_other",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-021",
+    "module": "Add Driver - Form UI",
+    "description": "Check keyboard Tab order in the form",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-022",
+    "module": "Add Driver - Personal Details",
+    "description": "Add a driver with all fields filled correctly [FR-DRV-01]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-023",
+    "module": "Add Driver - Personal Details",
+    "description": "Add a driver with only the mandatory fields",
+    "classification": "positive",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-024",
+    "module": "Add Driver - Personal Details",
+    "description": "Submit the form with all fields blank",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-025",
+    "module": "Add Driver - Personal Details",
+    "description": "Leave Full Legal Name blank",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-026",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter only spaces in Name",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-027",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter numbers or symbols in Name",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-028",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter more than one person's name in Name",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-029",
+    "module": "Add Driver - Personal Details",
+    "description": "Name with initials, dots and spaces",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-030",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter a very long name",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-031",
+    "module": "Add Driver - Personal Details",
+    "description": "Leave Contact Mobile Number blank",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-032",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter mobile number with less than 10 digits",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-033",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter mobile number with more than 10 digits",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-034",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter letters or symbols in mobile number",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-035",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter a wrong Indian mobile number",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-036",
+    "module": "Add Driver - Personal Details",
+    "description": "Add a driver with an already used mobile number [FR-DRV-01]",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-037",
+    "module": "Add Driver - Personal Details",
+    "description": "Same mobile number typed with +91 or spaces",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-038",
+    "module": "Add Driver - Personal Details",
+    "description": "Same mobile number in a different organisation [FR-DRV-01]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-039",
+    "module": "Add Driver - Personal Details",
+    "description": "Leave Emergency Contact Number blank",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-040",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter an invalid Emergency Contact Number",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-041",
+    "module": "Add Driver - Personal Details",
+    "description": "Use the same number for mobile and emergency contact",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-042",
+    "module": "Add Driver - Personal Details",
+    "description": "Date of Birth of a driver who is exactly 18",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-043",
+    "module": "Add Driver - Personal Details",
+    "description": "Date of Birth of a driver below 18",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-044",
+    "module": "Add Driver - Personal Details",
+    "description": "Future date as Date of Birth",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-045",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter a correct Aadhaar number",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-046",
+    "module": "Add Driver - Personal Details",
+    "description": "Enter a wrong Aadhaar number",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-047",
+    "module": "Add Driver - Licence",
+    "description": "Enter a correct driving licence number",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-048",
+    "module": "Add Driver - Licence",
+    "description": "Leave Driving Licence Number blank [FR-DRV-01]",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-049",
+    "module": "Add Driver - Licence",
+    "description": "Enter symbols or a very short licence number",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-050",
+    "module": "Add Driver - Licence",
+    "description": "Use a licence number of another driver",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-051",
+    "module": "Add Driver - Licence",
+    "description": "Licence expiry date in the future",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-052",
+    "module": "Add Driver - Licence",
+    "description": "Leave Licence Expiry Date blank",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-053",
+    "module": "Add Driver - Licence",
+    "description": "Licence expiry date in the past [FR-DRV-01]",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-054",
+    "module": "Add Driver - Licence",
+    "description": "Licence expiring today (boundary)",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-055",
+    "module": "Add Driver - Licence",
+    "description": "Type a wrong year in Licence Expiry Date",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-056",
+    "module": "Add Driver - Licence",
+    "description": "Add a driver with licence class LCV",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-057",
+    "module": "Add Driver - Licence",
+    "description": "Add a driver with licence class HGV",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-058",
+    "module": "Add Driver - Licence",
+    "description": "Add a driver with licence class 3-Wheeler",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-059",
+    "module": "Add Driver - Licence",
+    "description": "Add a driver with licence class Hazmat",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-060",
+    "module": "Add Driver - Licence",
+    "description": "Select more than one licence class and remove one",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-061",
+    "module": "Add Driver - Licence",
+    "description": "Save without selecting any licence class",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "feature_scenario_created"
+  },
+  {
+    "id": "TC-062",
+    "module": "Add Driver - Document Upload",
+    "description": "Check the document area before upload",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-063",
+    "module": "Add Driver - Document Upload",
+    "description": "Upload front and back copy of the licence",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-064",
+    "module": "Add Driver - Document Upload",
+    "description": "Upload a PDF licence copy",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-065",
+    "module": "Add Driver - Document Upload",
+    "description": "Preview the uploaded document",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-066",
+    "module": "Add Driver - Document Upload",
+    "description": "Replace the uploaded document using the reset icon",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-067",
+    "module": "Add Driver - Document Upload",
+    "description": "Upload an unsupported file type",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-068",
+    "module": "Add Driver - Document Upload",
+    "description": "Upload a very large file",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-069",
+    "module": "Add Driver - Document Upload",
+    "description": "Upload an empty, damaged or renamed file",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-070",
+    "module": "Add Driver - Terminal & Shift",
+    "description": "Select Terminal Node and Operational Corridor [FR-DRV-05]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-071",
+    "module": "Add Driver - Terminal & Shift",
+    "description": "Leave Terminal Node and Corridor as 'Select'",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-072",
+    "module": "Add Driver - Terminal & Shift",
+    "description": "Check the dropdown values come from the organisation setup",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-073",
+    "module": "Add Driver - Terminal & Shift",
+    "description": "Save a driver on Morning and Afternoon shift [FR-DRV-03]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-074",
+    "module": "Add Driver - Terminal & Shift",
+    "description": "Save a driver on Night shift that crosses midnight [FR-DRV-03]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-075",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Cancel the form after entering data",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-076",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Close the form using the X icon",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-077",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Check the saved driver stays after page refresh",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-078",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Click 'Add Driver' many times quickly",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-079",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Save the driver when internet is off",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-080",
+    "module": "Add Driver - Save / Cancel",
+    "description": "Save after the session has timed out [FR-ORG-05]",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-081",
+    "module": "Edit / Deactivate Driver",
+    "description": "Edit a driver and save the changes [FR-DRV-01]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-082",
+    "module": "Edit / Deactivate Driver",
+    "description": "Change mobile number to another driver's number",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-083",
+    "module": "Edit / Deactivate Driver",
+    "description": "Clear a mandatory field while editing",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-084",
+    "module": "Edit / Deactivate Driver",
+    "description": "Cancel an edit",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-085",
+    "module": "Licence Validity",
+    "description": "Assign a vehicle to a driver with an expired licence [FR-DRV-02]",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-086",
+    "module": "Licence Validity",
+    "description": "Assign a route to a driver with an expired licence [FR-DSP-03]",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-087",
+    "module": "Licence Validity",
+    "description": "Check how expired licences look in the list",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-088",
+    "module": "Licence Validity",
+    "description": "Alert when licence expires in 30 days (boundary) [FR-DRV-02]",
+    "classification": "positive",
+    "manual_status": null,
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-089",
+    "module": "Shift & Availability",
+    "description": "On-shift and off-shift counts change with time",
+    "classification": "positive",
+    "manual_status": null,
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-090",
+    "module": "Driver Status",
+    "description": "New driver gets 'Available' status [FR-DRV-04]",
+    "classification": "positive",
+    "manual_status": null,
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-091",
+    "module": "Driver Status",
+    "description": "Check all driver statuses from the FRD can be seen or filtered",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-092",
+    "module": "Search",
+    "description": "Search by full driver name",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-093",
+    "module": "Search",
+    "description": "Search by part of a name in small letters",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-094",
+    "module": "Search",
+    "description": "Search by mobile number",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-095",
+    "module": "Search",
+    "description": "Search by licence number",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-096",
+    "module": "Search",
+    "description": "Search by vehicle number",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-097",
+    "module": "Search",
+    "description": "Search with extra spaces before and after",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-098",
+    "module": "Search",
+    "description": "Search a name that does not exist",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-099",
+    "module": "Search",
+    "description": "Search with special characters",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-100",
+    "module": "Search",
+    "description": "Clear the search box",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-101",
+    "module": "Filters",
+    "description": "Filter drivers by zone",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-102",
+    "module": "Filters",
+    "description": "Filter drivers by Morning shift",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-103",
+    "module": "Filters",
+    "description": "Filter drivers by Afternoon shift",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-104",
+    "module": "Filters",
+    "description": "Filter drivers by Night shift",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-105",
+    "module": "Filters",
+    "description": "Use zone, shift, status tab and search together",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-106",
+    "module": "Filters",
+    "description": "Choose a filter combination with no drivers",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-107",
+    "module": "Filters",
+    "description": "Reset the filters",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-108",
+    "module": "Filters",
+    "description": "Check the text style in Zone and Shift dropdowns",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-109",
+    "module": "Filters",
+    "description": "Check filters respond quickly [NFR-02]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-110",
+    "module": "Pagination & Selection",
+    "description": "Check default rows per page",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-111",
+    "module": "Pagination & Selection",
+    "description": "Change rows per page",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-112",
+    "module": "Pagination & Selection",
+    "description": "Move between pages",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-113",
+    "module": "Pagination & Selection",
+    "description": "Previous on first page and Next on last page",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-114",
+    "module": "Pagination & Selection",
+    "description": "Filter while on page 2",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-115",
+    "module": "Pagination & Selection",
+    "description": "Select and unselect drivers using checkboxes",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-116",
+    "module": "Export CSV",
+    "description": "Export the full driver list",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-117",
+    "module": "Export CSV",
+    "description": "Export after applying filters",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-118",
+    "module": "Export CSV",
+    "description": "Check the data inside the exported file",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-119",
+    "module": "Export CSV",
+    "description": "Export when no record is shown",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-120",
+    "module": "Export CSV",
+    "description": "Check formula text is not run in the exported file",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-121",
+    "module": "Import Drivers",
+    "description": "Check the Import Drivers popup",
+    "classification": "ui_or_other",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-122",
+    "module": "Import Drivers",
+    "description": "Download the import template",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-123",
+    "module": "Import Drivers",
+    "description": "Import a CSV file with all correct rows [FR-DRV-07]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-124",
+    "module": "Import Drivers",
+    "description": "Import an Excel file with correct rows",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-125",
+    "module": "Import Drivers",
+    "description": "Import by drag and drop",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-126",
+    "module": "Import Drivers",
+    "description": "Import a file with both correct and wrong rows [FR-DRV-07]",
+    "classification": "positive",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-127",
+    "module": "Import Drivers",
+    "description": "Upload an unsupported file type",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-128",
+    "module": "Import Drivers",
+    "description": "Upload an empty file or only headings",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-129",
+    "module": "Import Drivers",
+    "description": "Upload a file with wrong or missing columns",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-130",
+    "module": "Import Drivers",
+    "description": "Import rows with blank mandatory values",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-131",
+    "module": "Import Drivers",
+    "description": "Import rows with invalid mobile, date or licence class",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-132",
+    "module": "Import Drivers",
+    "description": "Import a row with an expired licence",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-133",
+    "module": "Import Drivers",
+    "description": "Import the same mobile number twice in one file",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-134",
+    "module": "Import Drivers",
+    "description": "Import a mobile number that already exists",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-135",
+    "module": "Import Drivers",
+    "description": "Import exactly 500 drivers (limit)",
+    "classification": "positive",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-136",
+    "module": "Import Drivers",
+    "description": "Import more than 500 drivers",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-137",
+    "module": "Import Drivers",
+    "description": "Close the popup without importing",
+    "classification": "negative",
+    "manual_status": "Pass",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-138",
+    "module": "Access & Security",
+    "description": "Fleet Manager can manage drivers [FR-ORG-04]",
+    "classification": "positive",
+    "manual_status": null,
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-139",
+    "module": "Access & Security",
+    "description": "Dispatcher can only view drivers [FR-ORG-04]",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-140",
+    "module": "Access & Security",
+    "description": "Analyst can only view drivers [FR-ORG-04]",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-141",
+    "module": "Access & Security",
+    "description": "Driver role cannot open the web Driver Management page",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  },
+  {
+    "id": "TC-142",
+    "module": "Access & Security",
+    "description": "Browser Back button after logout",
+    "classification": "negative",
+    "manual_status": "Fail",
+    "automation_status": "coverage_catalog_only"
+  }
+]
