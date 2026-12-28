@@ -1,9 +1,29 @@
+
+# Dependencies
 node_modules/
+
+# Environment credentials
 .env
+
+# Test reports
 reports/*
 !reports/.gitkeep
+
+# Screenshots
 screenshots/*
 !screenshots/.gitkeep
+
+# Test execution results
 test-results/*
 !test-results/.gitkeep
+
+# Old Playwright reports
 playwright-report/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

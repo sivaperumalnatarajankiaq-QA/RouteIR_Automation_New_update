@@ -1,21 +1,58 @@
+
 require('dotenv').config();
-const { Before, After, Status, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium } = require('playwright');
+
+const {
+    Before,
+    After,
+    Status,
+    setDefaultTimeout
+} = require('@cucumber/cucumber');
+
+const { createDriver } = require('./driver');
 
 setDefaultTimeout(90000);
 
+// Launch Selenium browser before every scenario
 Before(async function () {
-  this.browser = await chromium.launch({ headless: process.env.HEADLESS !== 'false' });
-  this.context = await this.browser.newContext({ acceptDownloads: true });
-  this.page = await this.context.newPage();
-  this.page.setDefaultTimeout(12000);
+
+    console.log('Starting Selenium browser...');
+
+    this.driver = await createDriver();
+
+    console.log('Selenium browser started successfully');
+
 });
 
-After(async function ({ result }) {
-  if (result?.status === Status.FAILED && this.page) {
-    const shot = await this.page.screenshot({ fullPage: true });
-    this.attach(shot, 'image/png');
-  }
-  await this.context?.close();
-  await this.browser?.close();
+// Capture screenshot on failure and close browser
+After(async function (scenario) {
+
+    try {
+
+        if (
+            scenario.result?.status === Status.FAILED &&
+            this.driver
+        ) {
+
+            const screenshot = Buffer.from(
+                await this.driver.takeScreenshot(),
+                'base64'
+            );
+
+            await this.attach(screenshot, 'image/png');
+
+            console.log('Failure screenshot attached');
+        }
+
+    } finally {
+
+        if (this.driver) {
+
+            await this.driver.quit();
+
+            this.driver = null;
+
+            console.log('Selenium browser closed');
+        }
+    }
+
 });
