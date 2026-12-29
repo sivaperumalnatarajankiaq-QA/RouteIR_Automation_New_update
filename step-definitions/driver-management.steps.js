@@ -1,16 +1,9 @@
-
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('node:assert/strict');
 
-const { DriverManagementPage } =
-    require('../../pages/DriverManagementPage');
-
-const { LoginPage } =
-    require('../../pages/LoginPage');
-
-const { HubSelectionPage } =
-    require('../../pages/HubSelectionPage');
-
+const { DriverManagementPage } = require('../pages/DriverManagementPage');
+const { LoginPage } = require('../pages/LoginPage');
+const { HubSelectionPage } = require('../pages/HubSelectionPage');
 Given(
     'I am logged in to RouteIQ and have selected the configured hub',
     async function () {
