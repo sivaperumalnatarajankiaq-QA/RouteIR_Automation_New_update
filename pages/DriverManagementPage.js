@@ -95,39 +95,83 @@ class DriverManagementPage {
     }
 
     async openAddDriverForm() {
-
-        const button = By.xpath(
+        // The Driver Management page may use "Enroll New Driver" rather
+        // than "Add Driver" for the button that opens the form.
+        const openButton = By.xpath(
             "//button[contains(translate(normalize-space(.)," +
             "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," +
-            "'add driver')]"
+            "'add driver') or " +
+            "contains(translate(normalize-space(.)," +
+            "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," +
+            "'enroll new driver')]"
         );
 
         await this.driver.wait(
-            until.elementLocated(button), 15000
+            until.elementLocated(openButton),
+            15000,
+            'Add Driver / Enroll New Driver button was not found.'
         );
 
-        await this.driver.findElement(button).click();
+        await this.driver.wait(until.elementIsVisible(
+            this.driver.findElement(openButton)
+        ), 10000, 'Add Driver button is not visible.');
+
+        await this.driver.findElement(openButton).click();
+        console.log('Add Driver button clicked. Waiting for form...');
+
+        const formHeading = By.xpath(
+            "//*[self::h1 or self::h2 or self::h3]" +
+            "[contains(translate(normalize-space(.)," +
+            "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," +
+            "'enroll new driver')]"
+        );
 
         await this.driver.wait(async () => {
-            const dialog = await this.driver.findElements(
-                By.css('[role="dialog"]')
-            );
+            const headings = await this.driver.findElements(formHeading);
+            for (const heading of headings) {
+                if (await heading.isDisplayed()) return true;
+            }
+            return false;
+        }, 15000, 'Enroll New Driver form heading did not become visible.');
 
-            return dialog.length > 0 &&
-                await dialog[0].isDisplayed();
-        }, 10000);
+        console.log('Enroll New Driver form detected.');
     }
 
-    async dialog() {
-        const dialogs = await this.driver.findElements(
-            By.css('[role="dialog"]')
+    async isAddDriverFormOpen() {
+        const formHeading = By.xpath(
+            "//*[self::h1 or self::h2 or self::h3]" +
+            "[contains(translate(normalize-space(.)," +
+            "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," +
+            "'enroll new driver')]"
         );
 
-        if (!dialogs.length) {
-            throw new Error('Add Driver dialog not found.');
+        const headings = await this.driver.findElements(formHeading);
+        for (const heading of headings) {
+            if (await heading.isDisplayed()) return true;
         }
+        return false;
+    }
 
-        return dialogs[0];
+    async formContainer() {
+        // Find the nearest ancestor containing the form's submit button.
+        const heading = await this.driver.wait(
+            until.elementLocated(By.xpath(
+                "//*[self::h1 or self::h2 or self::h3]" +
+                "[contains(translate(normalize-space(.)," +
+                "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," +
+                "'enroll new driver')]"
+            )),
+            10000,
+            'Enroll New Driver heading was not found.'
+        );
+
+        const candidates = await heading.findElements(By.xpath(
+            "./ancestor::*[.//button[normalize-space()='Add Driver']][1]"
+        ));
+        if (candidates.length) return candidates[0];
+
+        // Fallback: the form may not be wrapped in a dialog or a single div.
+        return this.driver.findElement(By.css('body'));
     }
 
     async fillField(label, value) {
@@ -212,49 +256,150 @@ class DriverManagementPage {
     }
 
     async selectOptionOrClick(label, value) {
-
         const control = await this.findField(label);
+        const tag = (await control.getTagName()).toLowerCase();
+        const requested = String(value ?? '')
+            .trim()
+            .replace(/\s+/g, ' ')
+            .toLowerCase();
 
-        const tag = await control.getTagName();
+        if (!requested) {
+            throw new Error(`No selection value was supplied for field: ${label}`);
+        }
 
         if (tag === 'select') {
+            // RouteIQ initially displays "Loading hubs..." in this dropdown.
+            // Wait for the asynchronous options request to populate the select.
+            const isPlaceholder = text => {
+                const normalized = String(text || '').trim();
+                return !normalized ||
+                    /^(loading\b|select\b|choose\b|please select\b|no .+ available\b|--)/i.test(normalized);
+            };
 
-            const options = await control.findElements(
-                By.css('option')
-            );
+            let optionsLoaded = false;
 
-            const matching = [];
+            try {
+                await this.driver.wait(async () => {
+                    const options = await control.findElements(By.css('option'));
 
-            for (const option of options) {
-                const text = await option.getText();
-                const optionValue =
-                    await option.getAttribute('value');
+                    for (const option of options) {
+                        const optionText = (await option.getText()).trim();
+                        const optionValue = (await option.getAttribute('value') || '').trim();
 
-                if (
-                    text.trim() === String(value) ||
-                    optionValue === String(value)
-                ) {
-                    matching.push(option);
+                        if (!isPlaceholder(optionText) ||
+                            (optionValue && !isPlaceholder(optionValue))) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }, 30000, `Options for ${label} are still loading.`);
+
+                optionsLoaded = true;
+            } catch (_) {
+                // Capture the current options below for a useful diagnostic.
+            }
+
+            const optionElements = await control.findElements(By.css('option'));
+            const availableOptions = [];
+
+            for (const option of optionElements) {
+                const optionText = (await option.getText())
+                    .trim()
+                    .replace(/\s+/g, ' ');
+                const optionValue = (await option.getAttribute('value') || '').trim();
+
+                if (!isPlaceholder(optionText) ||
+                    (optionValue && !isPlaceholder(optionValue))) {
+                    availableOptions.push({
+                        text: optionText,
+                        value: optionValue,
+                        element: option
+                    });
                 }
             }
 
-            if (!matching.length) {
+            const optionSummary = availableOptions.length
+                ? availableOptions.map(option =>
+                    `- text="${option.text}" | value="${option.value}"`
+                ).join('\n')
+                : optionElements.length
+                    ? (await Promise.all(optionElements.map(async option =>
+                        `- text="${(await option.getText()).trim()}" | value="${await option.getAttribute('value') || ''}"`
+                    ))).join('\n')
+                    : '(no option elements found)';
+
+            if (!optionsLoaded || availableOptions.length === 0) {
                 throw new Error(
-                    `Option not found: ${value}`
+                    `Dropdown options for field "${label}" did not finish loading within 30 seconds. ` +
+                    `Current options:\n${optionSummary}`
                 );
             }
 
-            await matching[0].click();
-            return;
+            // Prefer exact matches against visible text or option value.
+            let matches = availableOptions.filter(option =>
+                option.text.toLowerCase() === requested ||
+                option.value.toLowerCase() === requested
+            );
+
+            // Allow a partial match only when it identifies one option.
+            if (matches.length === 0) {
+                matches = availableOptions.filter(option => {
+                    const optionText = option.text.toLowerCase();
+                    const optionValue = option.value.toLowerCase();
+
+                    return (
+                        (optionText.length > 2 && optionText.includes(requested)) ||
+                        (optionValue.length > 2 && optionValue.includes(requested)) ||
+                        (requested.length > 2 && requested.includes(optionText) && optionText.length > 2)
+                    );
+                });
+            }
+
+            if (matches.length === 1) {
+                await matches[0].element.click();
+                console.log(
+                    `Selected ${label}: ${matches[0].text || matches[0].value}`
+                );
+                return;
+            }
+
+            if (matches.length > 1) {
+                throw new Error(
+                    `Dropdown selection for field "${label}" is ambiguous for "${value}". ` +
+                    `Matching options:\n${matches.map(option =>
+                        `- ${option.text} (${option.value})`
+                    ).join('\n')}\nAll available options:\n${optionSummary}`
+                );
+            }
+
+            console.error(
+                `Requested dropdown value "${value}" was not found for field "${label}". ` +
+                `Available options:\n${optionSummary}`
+            );
+
+            throw new Error(
+                `Option not found for field "${label}": "${value}". ` +
+                `The dropdown finished loading, but the requested option is not present. ` +
+                `See the available options printed above.`
+            );
         }
 
+        // For custom dropdown controls, try a button option.
+        const safeValue = String(value).replace(/'/g, "\\'");
         const option = By.xpath(
             `//button[contains(translate(normalize-space(.),` +
             `'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),` +
-            `'${String(value).toLowerCase()}')]`
+            `'${safeValue.toLowerCase()}')]`
         );
 
+        await this.driver.wait(
+            until.elementLocated(option),
+            10000,
+            `Option "${value}" was not found for field "${label}".`
+        );
         await this.driver.findElement(option).click();
+        console.log(`Selected ${label}: ${value}`);
     }
 
     async selectLicenceClass(value) {
@@ -269,16 +414,25 @@ class DriverManagementPage {
     }
 
     async submit() {
-
-        const dialog = await this.dialog();
-
-        const button = await dialog.findElement(
-            By.xpath(
-                ".//button[normalize-space()='Add Driver']"
-            )
+        const button = By.xpath(
+            "//button[normalize-space()='Add Driver']"
         );
 
-        await button.click();
+        await this.driver.wait(
+            until.elementLocated(button),
+            10000,
+            'Add Driver submit button was not found.'
+        );
+
+        const submitButton = await this.driver.findElement(button);
+        await this.driver.wait(
+            until.elementIsVisible(submitButton),
+            10000,
+            'Add Driver submit button is not visible.'
+        );
+
+        await submitButton.click();
+        console.log('Add Driver form submitted.');
     }
 
     async bodyText() {
@@ -458,78 +612,57 @@ class DriverManagementPage {
     }
 
     async checkPositive(tcId) {
-
         await this.driver.sleep(700);
 
         const body = await this.bodyText();
+        const formOpen = await this.isAddDriverFormOpen();
 
-        const dialogs = await this.driver.findElements(
-            By.css('[role="dialog"]')
-        );
-
-        const dialogOpen =
-            dialogs.length > 0 &&
-            await dialogs[0].isDisplayed();
-
-        const passed =
-            /success|created|added/i.test(body) ||
-            !dialogOpen;
+        const successMessageFound = /success|created|added/i.test(body);
+        const passed = successMessageFound || !formOpen;
 
         return {
             tcId,
             passed,
             details: passed
                 ? 'Success indication or form closure observed.'
-                : 'Expected successful save was not observed.'
+                : 'Expected successful save was not observed; the form is still open.'
         };
     }
 
     async checkNegative(tcId, expectedText) {
-
         await this.driver.sleep(300);
 
         const body = await this.bodyText();
+        const formOpen = await this.isAddDriverFormOpen();
+        const validationFound = expectedText.test(body);
 
-        const dialogs = await this.driver.findElements(
-            By.css('[role="dialog"]')
+        const errorNodes = await this.driver.findElements(
+            By.css(
+                '[role="alert"], [aria-invalid="true"], .error, ' +
+                '[class*="text-red"], [class*="invalid"], [class*="error"]'
+            )
         );
 
-        const dialogOpen =
-            dialogs.length > 0 &&
-            await dialogs[0].isDisplayed();
-
-        const validationFound =
-            expectedText.test(body);
-
         let visibleErrorCount = 0;
-
-        if (dialogOpen) {
-
-            const errorNodes = await dialogs[0].findElements(
-                By.css(
-                    '[role="alert"], [aria-invalid="true"], .error, [class*="text-red"]'
-                )
-            );
-
-            for (const node of errorNodes) {
-                if (await node.isDisplayed()) {
-                    visibleErrorCount++;
-                }
+        for (const node of errorNodes) {
+            try {
+                if (await node.isDisplayed()) visibleErrorCount++;
+            } catch (_) {
+                // Ignore elements removed during a validation rerender.
             }
         }
 
-        const passed =
-            dialogOpen &&
-            (validationFound || visibleErrorCount > 0);
+        const passed = formOpen && (validationFound || visibleErrorCount > 0);
 
         return {
             tcId,
             passed,
             details: passed
                 ? 'Form remained open and validation was found.'
-                : `Dialog open=${dialogOpen}; expected validation text found=${validationFound}.`
+                : `Form open=${formOpen}; expected validation text found=${validationFound}; visible error count=${visibleErrorCount}.`
         };
     }
+
 }
 
 module.exports = { DriverManagementPage };

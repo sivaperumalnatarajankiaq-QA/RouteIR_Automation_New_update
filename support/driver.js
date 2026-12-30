@@ -1,12 +1,15 @@
-
 const { Builder } = require('selenium-webdriver');
 const chrome = require('selenium-webdriver/chrome');
 
 async function createDriver() {
     const options = new chrome.Options();
-
     options.addArguments('--start-maximized');
     options.addArguments('--disable-notifications');
+
+    if (String(process.env.HEADLESS).toLowerCase() === 'true') {
+        options.addArguments('--headless=new');
+        options.addArguments('--window-size=1920,1080');
+    }
 
     const driver = await new Builder()
         .forBrowser('chrome')

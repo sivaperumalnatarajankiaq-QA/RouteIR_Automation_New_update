@@ -1,7 +1,8 @@
-
 require('dotenv').config();
 
 const {
+    BeforeAll,
+    AfterAll,
     Before,
     After,
     Status,
@@ -10,49 +11,39 @@ const {
 
 const { createDriver } = require('./driver');
 
-setDefaultTimeout(90000);
+setDefaultTimeout(120000);
 
-// Launch Selenium browser before every scenario
-Before(async function () {
+let sharedDriver;
 
-    console.log('Starting Selenium browser...');
-
-    this.driver = await createDriver();
-
-    console.log('Selenium browser started successfully');
-
+BeforeAll(async function () {
+    console.log('Starting one Selenium browser for the test run...');
+    sharedDriver = await createDriver();
+    console.log('Selenium browser started successfully.');
 });
 
-// Capture screenshot on failure and close browser
+Before(async function () {
+    this.driver = sharedDriver;
+});
+
 After(async function (scenario) {
-
-    try {
-
-        if (
-            scenario.result?.status === Status.FAILED &&
-            this.driver
-        ) {
-
-            const screenshot = Buffer.from(
+    if (scenario.result?.status === Status.FAILED && this.driver) {
+        try {
+            const image = Buffer.from(
                 await this.driver.takeScreenshot(),
                 'base64'
             );
-
-            await this.attach(screenshot, 'image/png');
-
-            console.log('Failure screenshot attached');
-        }
-
-    } finally {
-
-        if (this.driver) {
-
-            await this.driver.quit();
-
-            this.driver = null;
-
-            console.log('Selenium browser closed');
+            await this.attach(image, 'image/png');
+            console.log('Failure screenshot attached.');
+        } catch (error) {
+            console.error('Could not attach failure screenshot:', error.message);
         }
     }
+});
 
+AfterAll(async function () {
+    if (sharedDriver) {
+        await sharedDriver.quit();
+        sharedDriver = null;
+        console.log('Selenium browser closed.');
+    }
 });

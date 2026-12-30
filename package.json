@@ -1,22 +1,18 @@
-
 {
-  "name": "routeiq-driver-management-automation",
-  "version": "1.0.0",
+  "name": "routeiq-automation-framework",
+  "version": "1.1.0",
   "private": true,
-  "description": "Workbook-driven RouteIQ Driver Management automation using Selenium WebDriver and Cucumber",
+  "description": "RouteIQ UI automation using JavaScript, Selenium WebDriver and Cucumber with shared module folders",
   "scripts": {
-    "test:all": "cucumber-js --tags \"not @requires-seed\"",
-    "test:positive": "cucumber-js --tags \"@positive and not @requires-seed\"",
-    "test:negative": "cucumber-js --tags \"@negative and not @requires-seed\"",
-    "test:driver": "cucumber-js features/driver-management.feature --tags \"not @requires-seed\"",
-    "test:add-driver": "cucumber-js features/driver-management.feature --tags @workbook",
-    "test:seeded": "cucumber-js features/driver-management.feature --tags @requires-seed"
+    "test": "cucumber-js",
+    "test:login": "cucumber-js --tags \"@login\"",
+    "test:hub": "cucumber-js --tags \"@hub\"",
+    "test:driver": "cucumber-js --tags \"@driver\"",
+    "test:tc022": "cucumber-js --tags \"@TC-022\""
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0",
-    "dotenv": "^16.4.5"
-  },
-  "dependencies": {
-    "selenium-webdriver": "^4.55.0"
+    "@cucumber/cucumber": "^11.3.0",
+    "dotenv": "^16.4.7",
+    "selenium-webdriver": "^4.30.0"
   }
 }
